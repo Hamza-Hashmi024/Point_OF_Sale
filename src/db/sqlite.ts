@@ -1,3 +1,5 @@
+import type { TenantScope } from "../features/tenancy/types/tenant.types";
+
 export type SqliteTransaction = {
   execute: (sql: string, params?: unknown[]) => Promise<void>;
 };
@@ -12,4 +14,5 @@ export type SqliteConnection = {
 
 export type LocalRepositoryContext = {
   db: SqliteConnection;
+  scope: TenantScope;
 };

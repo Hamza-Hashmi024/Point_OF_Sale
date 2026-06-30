@@ -1,37 +1,42 @@
-import { Building2, Receipt, WifiOff } from "lucide-react";
+import { Receipt, WifiOff } from "lucide-react";
+import { appConfig } from "../../../app/config/app.config";
 import { PageHeader } from "../../../shared/components/layout/PageHeader";
 import { Badge } from "../../../shared/components/ui/badge";
 import { Card, CardContent, CardHeader } from "../../../shared/components/ui/card";
-import { appConfig } from "../../../app/config/app.config";
-
-const settingsSections = [
-  {
-    title: "Business profile",
-    value: "VAT number required",
-    icon: Building2,
-  },
-  {
-    title: "Invoice",
-    value: `${appConfig.defaultVatRate * 100}% VAT, ${appConfig.currency}`,
-    icon: Receipt,
-  },
-  {
-    title: "Connection",
-    value: "Standalone mode",
-    icon: WifiOff,
-  },
-];
+import { TenantSettingsCard } from "../../tenancy/components/TenantSettingsCard";
+import { useTenant } from "../../tenancy/hooks/useTenant";
 
 export function SettingsPage() {
+  const { activeTenant } = useTenant();
+
+  const settingsSections = [
+    {
+      title: "Invoice",
+      value: `${appConfig.defaultVatRate * 100}% VAT, ${appConfig.currency}`,
+      icon: Receipt,
+    },
+    {
+      title: "Connection",
+      value:
+        activeTenant.connectionMode === "nathmny_connected"
+          ? "Nathmny connected mode"
+          : "Standalone mode",
+      icon: WifiOff,
+    },
+  ];
+
   return (
     <div className="min-h-screen">
       <PageHeader
         eyebrow="Terminal"
         title="Settings"
-        description="Business, receipt, tax, register, and Zood connection settings."
+        description="Business, receipt, tax, register, and Nathmny connection settings."
         actions={<Badge tone="neutral">{appConfig.countryCode}</Badge>}
       />
+
       <div className="grid gap-4 p-4 lg:grid-cols-3">
+        <TenantSettingsCard />
+
         {settingsSections.map((section) => {
           const Icon = section.icon;
 

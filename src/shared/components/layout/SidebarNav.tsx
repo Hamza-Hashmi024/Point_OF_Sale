@@ -7,6 +7,7 @@ import {
   RefreshCw,
   ShoppingCart,
 } from "lucide-react";
+import { useTenant } from "../../../features/tenancy/hooks/useTenant";
 import { cn } from "../../lib/cn";
 
 const navItems = [
@@ -19,12 +20,17 @@ const navItems = [
 ] as const;
 
 export function SidebarNav() {
+  const { activeBranch, activeTenant, activeTerminal } = useTenant();
+
   return (
     <aside className="flex h-screen w-64 shrink-0 flex-col border-r border-stone-200 bg-[#151515] text-white">
       <div className="border-b border-white/10 px-5 py-5">
         <p className="text-base font-semibold">Zood POS</p>
-        <p className="mt-1 text-xs text-stone-300">Saudi desktop terminal</p>
+        <p className="mt-1 text-xs text-stone-300">
+          {activeTenant.businessName}
+        </p>
       </div>
+
       <nav className="flex flex-1 flex-col gap-1 px-3 py-4">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -44,8 +50,16 @@ export function SidebarNav() {
           );
         })}
       </nav>
+
       <div className="border-t border-white/10 px-5 py-4 text-xs text-stone-300">
-        Standalone mode
+        <p>
+          {activeTenant.connectionMode === "nathmny_connected"
+            ? "Nathmny connected"
+            : "Standalone mode"}
+        </p>
+        <p className="mt-1 text-stone-400">
+          {activeBranch.name} · {activeTerminal.code}
+        </p>
       </div>
     </aside>
   );
